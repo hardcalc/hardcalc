@@ -59,6 +59,8 @@
   .hero h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.1; margin: 0 0 18px; letter-spacing: -0.02em; }
   .hero p.lead { font-size: 19px; color: var(--muted); margin: 0 0 26px; }
   .installs { display: grid; gap: 10px; }
+  .installs .more { color: var(--muted); font-size: 13.5px; line-height: 1.5; margin: 2px 0 0; }
+  .installs .more code { font: 13px var(--mono); }
   .snip .c { color: var(--muted); font: 13px/1.4 var(--mono); margin-bottom: 3px; }
   .snip .cmd {
     display: flex; align-items: flex-start; gap: 10px; background: var(--panel);
@@ -150,10 +152,9 @@
       <h1>A spreadsheet for the terminal, saved as Markdown.</h1>
       <p class="lead">Tables with types and units, formulas, layers, charts and traceable calculations – in plain text files you can read anywhere and diff in Git.</p>
       <div class="installs">
-        <div class="snip"><div class="c">macOS / Linux (Homebrew)</div><div class="cmd"><code>brew install hardcalc/tap/hardcalc</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div></div>
-        <div class="snip"><div class="c">macOS / Linux (installer script)</div><div class="cmd"><code>curl --proto '=https' --tlsv1.2 -LsSf https://github.com/hardcalc/hardcalc/releases/latest/download/hardcalc-installer.sh | sh</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div></div>
-        <div class="snip"><div class="c">Windows (PowerShell)</div><div class="cmd"><code>powershell -ExecutionPolicy Bypass -c "irm https://github.com/hardcalc/hardcalc/releases/latest/download/hardcalc-installer.ps1 | iex"</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div></div>
-        <div class="snip"><div class="c">or from source</div><div class="cmd"><code>cargo install --git https://github.com/hardcalc/hardcalc</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div></div>
+        <div class="snip"><div class="c">macOS (Apple Silicon), Fedora, Ubuntu, Ubuntu Server</div><div class="cmd"><code>curl --proto '=https' --tlsv1.2 -LsSf https://github.com/hardcalc/hardcalc/releases/latest/download/hardcalc-installer.sh | sh</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div></div>
+        <div class="snip"><div class="c">Windows (x64 and ARM64), PowerShell</div><div class="cmd"><code>powershell -ExecutionPolicy Bypass -c "irm https://github.com/hardcalc/hardcalc/releases/latest/download/hardcalc-installer.ps1 | iex"</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div></div>
+        <p class="more">Typst for formulas and PDF reports is built in. Also: <code>brew install hardcalc/tap/hardcalc</code>, a <a href="https://github.com/hardcalc/hardcalc/releases">.deb for Ubuntu / Debian</a>, or <a href="https://github.com/hardcalc/hardcalc#installation">other ways</a>.</p>
       </div>
       <div class="buttons">
         <a class="btn primary" href="https://github.com/hardcalc/hardcalc/releases">Download</a>
