@@ -36,62 +36,34 @@ file format is described in [SPEC.md](SPEC.md). An example with everything:
 
 ## Installation
 
-Prebuilt binaries for macOS, Linux and Windows are attached to each
-[release](https://github.com/hardcalc/hardcalc/releases), with shell and
-PowerShell installers and a Homebrew formula:
+Typeset formulas and PDF reports are built in; nothing else needs installing.
+
+**macOS (Apple Silicon), Fedora, Ubuntu, Ubuntu Server** (and other Linux, x86-64 and ARM64):
 
 ```bash
-# macOS / Linux, Homebrew
-brew install hardcalc/tap/hardcalc
-
-# macOS / Linux, installer script
 curl --proto '=https' --tlsv1.2 -LsSf https://github.com/hardcalc/hardcalc/releases/latest/download/hardcalc-installer.sh | sh
 ```
 
+**Windows** (x64 and ARM64), in PowerShell:
+
 ```powershell
-# Windows, PowerShell
 powershell -ExecutionPolicy Bypass -c "irm https://github.com/hardcalc/hardcalc/releases/latest/download/hardcalc-installer.ps1 | iex"
 ```
 
-On Windows you can also unpack `hardcalc-x86_64-pc-windows-msvc.zip` (or the
-`aarch64` one) from the release and put `hardcalc.exe` in a folder on your
-`PATH`.
+Both install `hardcalc` and `hardconf` (see below) for the current user, no
+administrator rights needed. Open a new terminal and run `hardcalc`.
 
-**Debian / Ubuntu (also Ubuntu Server):** each release has a `.deb` for
-`amd64` and `arm64` (Ubuntu 22.04 and newer, Debian 12 and newer). It brings the
-Typst compiler along, so typeset formulas and PDF reports work without anything else:
+Other ways:
 
-```bash
-curl -LO https://github.com/hardcalc/hardcalc/releases/latest/download/hardcalc_VERSION_amd64.deb
-sudo apt install ./hardcalc_VERSION_amd64.deb     # replace VERSION; arm64 on ARM servers
-```
-
-`sudo apt remove hardcalc` removes it again. The package installs `hardcalc`
-and `hardconf` in `/usr/bin` and the documentation and examples in
-`/usr/share/doc/hardcalc`.
-
-From source (needs Rust, <https://rustup.rs>):
-
-```bash
-cargo install --git https://github.com/hardcalc/hardcalc
-# or, in a clone of the repository:
-cargo install --path .
-```
-
-Both install `hardcalc` and `hardconf` (see below).
-
-**Optional: Typst for typeset formulas.** With [Typst](https://typst.app)
-installed, hardcalc shows the calculations of a calculation sheet as typeset
-formulas (on screen in terminals with images, and when printing) and writes
-calculation reports. Without it everything works, the formulas stay text. Homebrew installs
-Typst along with hardcalc; elsewhere hardcalc names the command to run in the status
-line of the ∑ calc tab when the terminal could show formulas.
-
-```bash
-brew install typst               # macOS / Linux, Homebrew
-winget install --id Typst.Typst  # Windows
-cargo install typst-cli          # anywhere, from source
-```
+- **Homebrew** (macOS, Linux): `brew install hardcalc/tap/hardcalc`
+- **Debian / Ubuntu package:** download `hardcalc_<version>_amd64.deb` from the
+  [release](https://github.com/hardcalc/hardcalc/releases) and run
+  `sudo apt install ./hardcalc_<version>_amd64.deb` (`sudo apt remove hardcalc` removes it).
+  For Ubuntu 22.04 and newer, Debian 12 and newer.
+- **Archives:** unpack `hardcalc-<platform>.tar.xz` / `.zip` from the release and put the
+  programs in a folder on your `PATH`.
+- **From source** (needs Rust, <https://rustup.rs>): `cargo install --git https://github.com/hardcalc/hardcalc --features typst`
+  (without `--features typst` formulas stay text unless the `typst` program is installed).
 
 Without installing, run it from the project folder:
 

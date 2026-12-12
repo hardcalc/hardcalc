@@ -21,6 +21,11 @@ install-updater = false
 include = ["assets/fonts/THIRD-PARTY-FONTS.txt"]
 # Homebrew tap that receives the formula (`brew install hardcalc/tap/hardcalc`)
 tap = "hardcalc/homebrew-tap"
+# The Typst compiler is built in: typeset formulas and PDF reports work with
+# every installer, nothing else to install.
+features = ["typst"]
+# Pull requests do not build releases
+pr-run-mode = "skip"
 # Publish jobs to run in CI (prereleases are not published to the tap)
 publish-jobs = ["homebrew"]
 
@@ -28,7 +33,3 @@ publish-jobs = ["homebrew"]
 [dist.github-custom-runners]
 aarch64-apple-darwin = "macos-15"
 
-# Typst typesets the formulas (screen, print, report): `brew install` brings it
-# along. Other installers cannot install programs; hardcalc says what to run.
-[dist.dependencies.homebrew]
-typst = { stage = ["run"] }

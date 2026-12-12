@@ -1,54 +1,49 @@
+# Wraps the Linux binaries of the release (built by dist, Typst included) into
+# hardcalc_<version>_amd64.deb for Debian / Ubuntu / Ubuntu Server and attaches
+# it to the release. Nothing is compiled again. Runs after the Release workflow
+# has created the release. Built against Ubuntu 22.04 (glibc 2.35): installs on
+# 22.04 and everything newer.
 name: Debian package
 
-# Builds hardcalc_<version>_<arch>.deb for Debian / Ubuntu (amd64, arm64) and
-# attaches it to the GitHub release that release.yml (dist) creates for the tag.
-# Built on Ubuntu 22.04, so it installs on 22.04 and everything newer.
-
 on:
-  push:
-    tags:
-      - '**[0-9]+.[0-9]+.[0-9]+*'
+  workflow_run:
+    workflows: ["Release"]
+    types: [completed]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to package (e.g. v0.2.10)
+        required: true
 
 permissions:
   contents: write
 
 jobs:
   deb:
-    name: deb (${{ matrix.arch }})
-    runs-on: ${{ matrix.runner }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { arch: amd64, runner: ubuntu-22.04 }
-          - { arch: arm64, runner: ubuntu-22.04-arm }
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-22.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag || github.event.workflow_run.head_branch }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.TAG }}
       - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
       - name: Install cargo-deb
         run: cargo install cargo-deb --locked
-      - name: Build the package (with the Typst compiler built in)
-        run: cargo deb --features typst --locked
+      - name: Take the binaries from the release
+        run: |
+          gh release download "$TAG" --pattern 'hardcalc-x86_64-unknown-linux-gnu.tar.xz' --repo "$GITHUB_REPOSITORY"
+          tar -xJf hardcalc-x86_64-unknown-linux-gnu.tar.xz
+          mkdir -p target/release
+          cp hardcalc-x86_64-unknown-linux-gnu/hardcalc hardcalc-x86_64-unknown-linux-gnu/hardconf target/release/
+      - name: Package
+        run: cargo deb --no-build
       - name: Smoke test
         run: |
           sudo apt-get install -y ./target/debian/hardcalc_*.deb
           hardcalc --version
           hardconf --version || true
-          dpkg -L hardcalc
-      - uses: actions/upload-artifact@v4
-        with:
-          name: deb-${{ matrix.arch }}
-          path: target/debian/*.deb
       - name: Attach to the release
-        if: startsWith(github.ref, 'refs/tags/')
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          # release.yml creates the release when all its builds are done: wait for it.
-          for i in $(seq 1 90); do
-            gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 && break
-            sleep 60
-          done
-          gh release upload "$GITHUB_REF_NAME" target/debian/*.deb --clobber
+        run: gh release upload "$TAG" target/debian/*.deb --clobber --repo "$GITHUB_REPOSITORY"
