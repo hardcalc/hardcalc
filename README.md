@@ -57,6 +57,19 @@ On Windows you can also unpack `hardcalc-x86_64-pc-windows-msvc.zip` (or the
 `aarch64` one) from the release and put `hardcalc.exe` in a folder on your
 `PATH`.
 
+**Debian / Ubuntu (also Ubuntu Server):** each release has a `.deb` for
+`amd64` and `arm64` (Ubuntu 22.04 and newer, Debian 12 and newer). It brings the
+Typst compiler along, so typeset formulas and PDF reports work without anything else:
+
+```bash
+curl -LO https://github.com/hardcalc/hardcalc/releases/latest/download/hardcalc_VERSION_amd64.deb
+sudo apt install ./hardcalc_VERSION_amd64.deb     # replace VERSION; arm64 on ARM servers
+```
+
+`sudo apt remove hardcalc` removes it again. The package installs `hardcalc`
+and `hardconf` in `/usr/bin` and the documentation and examples in
+`/usr/share/doc/hardcalc`.
+
 From source (needs Rust, <https://rustup.rs>):
 
 ```bash

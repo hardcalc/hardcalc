@@ -1,6 +1,6 @@
 [package]
 name = "hardcalc"
-version = "0.2.8"
+version = "0.2.9"
 edition = "2024"
 description = "Universal terminal spreadsheet: vectors, matrices, tensors, typed cells and layers, stored as readable Markdown"
 license = "MIT"
@@ -41,3 +41,28 @@ windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_
 # Typeset formulas: PDF calculation reports (hardcalc report), the
 # calculation sheet on screen and in print. Without it formulas stay text.
 typst = ["dep:typst", "dep:typst-pdf", "dep:typst-assets", "dep:typst-render"]
+
+# `cargo deb` (Debian / Ubuntu package, built in CI for amd64 and arm64):
+# `cargo deb --features typst` bundles the Typst compiler, so the package has
+# no dependencies beyond libc and typeset formulas work out of the box.
+[package.metadata.deb]
+maintainer = "hardcalc <https://github.com/hardcalc/hardcalc/issues>"
+revision = ""
+section = "math"
+priority = "optional"
+extended-description = """\
+hardcalc is a spreadsheet for the terminal: vectors, matrices and tensors, \
+typed cells and layers, calculation sheets with typeset formulas and charts. \
+Files are readable Markdown. The package also installs hardconf, an editor \
+for TOML configuration files."""
+depends = "$auto"
+assets = [
+    ["target/release/hardcalc", "usr/bin/", "755"],
+    ["target/release/hardconf", "usr/bin/", "755"],
+    ["README.md", "usr/share/doc/hardcalc/", "644"],
+    ["SPEC.md", "usr/share/doc/hardcalc/", "644"],
+    ["CONFIG-SPEC.md", "usr/share/doc/hardcalc/", "644"],
+    ["docs/keys.md", "usr/share/doc/hardcalc/", "644"],
+    ["assets/fonts/THIRD-PARTY-FONTS.txt", "usr/share/doc/hardcalc/", "644"],
+    ["examples/*", "usr/share/doc/hardcalc/examples/", "644"],
+]

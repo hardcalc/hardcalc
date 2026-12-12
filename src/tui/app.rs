@@ -1077,6 +1077,10 @@ impl App {
     fn clamp_view(&mut self) {
         self.view.sheet = self.view.sheet.min(self.wb.sheets.len().saturating_sub(1));
         self.view.layer = self.view.layer.min(self.layer_count());
+        // A calculation that is gone (undo of `:calc new`) leaves the index behind.
+        let last = crate::sheet::calc_blocks(&self.doc).len().saturating_sub(1);
+        self.view.calc = self.view.calc.min(last);
+        self.last_calc = self.last_calc.min(last);
         if self.view.pivot.is_some() {
             self.refresh_pivot();
         }
